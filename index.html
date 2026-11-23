@@ -54,6 +54,19 @@ h3{margin:0 0 4px}
 #tabs button{flex:1;padding:10px 0 8px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
 #tabs button span{font-size:22px;line-height:1}
 #tabs button.on{color:var(--pri);font-weight:600}
+#tabs button{position:relative}.tdot{position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--exp)}
+.mbig.expense{color:var(--exp)}
+.medal{border-color:var(--exp)}
+.medbn{background:#e5566d1a;border:1px solid var(--exp);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.5}
+.mchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.mc{padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--fg)}
+.mc.on{background:var(--pri);color:var(--priT);border-color:var(--pri)}
+.dose3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mbig{font-size:26px;font-weight:700;margin:2px 0}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.mgrid button{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;color:var(--fg)}
+.pcalc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #fab{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--pri);color:var(--priT);font-size:32px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:6}
 #sheet{position:fixed;inset:0;z-index:20;display:none}
 #sheet.open{display:block}
@@ -218,7 +231,7 @@ const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new D
 const toLatin = s => String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 const toNum = v => parseFloat(toLatin(v).replace(/,/g, '').replace(/[^0-9.\-]/g, ''));
 
-const VERSION = '3.0';
+const VERSION = '3.1';
 
 // icon pack for categories
 const ICONS = ['🍽️','🍔','🍕','🍜','🍚','🍗','🥗','🍎','🥦','🥛','☕','🍰','🥤','🍦','🍫','🍬',
@@ -254,6 +267,18 @@ const calcShow = s => String(s).replace(/\*/g, '×').replace(/\//g, '÷').replac
 /* ---------- translations ---------- */
 const T = {
   en: {
+    dayLeft:'day left', alertShort:'Alert', dd:'d',
+    meds:'Medicine', addMed:'Add medicine', medName:'Medicine name', member:'For', members:'Members', morning:'Morning', noon:'Noon', night:'Night',
+    dosePerDay:'Daily dose (pieces, 0.5 allowed)', alertDays:'Alert before it runs out (days)', curStock:'Current stock (pieces)', pcs:'pcs', daysLeft:'days left', medOut:'Out of stock',
+    lastsTill:'Runs out on', buyMed:'Buy', adjStock:'Adjust stock', calRem:'Add to Calendar', editMed:'Edit', pate:'Strips / packs', perPate:'Pieces in each', totalPcs:'Total pieces',
+    price:'Price', purchases:'Purchases', noMed:'No medicine added yet', allMem:'All', monthCost:'Medicine cost', byMed:'By medicine', byMember:'By member',
+    father:'Father', mother:'Mother', addMember:'Add member', memberName:'Member name', memInUse:'This member still has medicines',
+    delBuy:'Delete this purchase? Its expense entry will be removed too.', delMed:'Delete this medicine and its history? (Expense entries already made stay.)',
+    countedNow:'Pieces left right now (counted)', adjHint:'Count what is really left and enter it. Stock restarts from that number today.',
+    calHint:'Calendar reminders are not automatic. If doses or purchases change, add a new one and delete the old event in Calendar.',
+    needName:'Enter a medicine name', badQty:'Enter the number of pieces', medAlertHdr:'Medicine running low', dailyUse:'per day', noDose:'Set a daily dose to see days left',
+    calNoStock:'Add stock first', calSoon:'Already low: reminder set for tomorrow 9:00', calSet:'Reminder file ready', stockNote:'Stock is an estimate from the daily dose. Use Adjust stock when it drifts.',
+    medNotes:'Pay via',
     app:'iNEX', income:'Income', expense:'Expense', balance:'Balance', home:'Home', reports:'Reports', settings:'Settings',
     day:'Daily', month:'Monthly', year:'Yearly', custom:'Custom', from:'From', to:'To', save:'Save', delete:'Delete', cancel:'Cancel',
     amount:'Amount', date:'Date', category:'Category', account:'Account', note:'Note', search:'Search note, category, amount',
@@ -293,6 +318,18 @@ const T = {
     calcTitle:'Calculator', cardsTotal:'All cards', noCards:'No credit card yet. Add one in Settings.'
   },
   bn: {
+    dayLeft:'দিন চলবে', alertShort:'সতর্কতা', dd:'দিন',
+    meds:'ঔষধ', addMed:'ঔষধ যোগ করুন', medName:'ঔষধের নাম', member:'কার জন্য', members:'সদস্য', morning:'সকাল', noon:'দুপুর', night:'রাত',
+    dosePerDay:'দৈনিক ডোজ (পিস, ০.৫ চলবে)', alertDays:'শেষ হওয়ার কত দিন আগে সতর্কতা', curStock:'বর্তমান স্টক (পিস)', pcs:'পিস', daysLeft:'দিন চলবে', medOut:'স্টক শেষ',
+    lastsTill:'শেষ হবে', buyMed:'কিনুন', adjStock:'স্টক ঠিক করুন', calRem:'ক্যালেন্ডারে যোগ', editMed:'এডিট', pate:'পাতা / প্যাক', perPate:'প্রতিটিতে পিস', totalPcs:'মোট পিস',
+    price:'দাম', purchases:'কেনাকাটা', noMed:'এখনও কোনো ঔষধ যোগ করা হয়নি', allMem:'সব', monthCost:'ঔষধ খরচ', byMed:'ঔষধ অনুযায়ী', byMember:'সদস্য অনুযায়ী',
+    father:'বাবা', mother:'মা', addMember:'সদস্য যোগ', memberName:'সদস্যের নাম', memInUse:'এই সদস্যের ঔষধ এখনও আছে',
+    delBuy:'এই কেনাকাটা মুছবেন? এর খরচের এন্ট্রিও মুছে যাবে।', delMed:'এই ঔষধ ও এর ইতিহাস মুছবেন? (আগের খরচের এন্ট্রি থেকে যাবে।)',
+    countedNow:'এখন আসলে কত পিস আছে (গুনে)', adjHint:'আসলে যা আছে গুনে লিখুন। আজ থেকে স্টক ওই সংখ্যা ধরে চলবে।',
+    calHint:'ক্যালেন্ডার রিমাইন্ডার নিজে থেকে বদলায় না। ডোজ বা কেনাকাটা বদলালে নতুন করে যোগ করুন এবং ক্যালেন্ডার থেকে পুরনোটা মুছুন।',
+    needName:'ঔষধের নাম লিখুন', badQty:'কত পিস লিখুন', medAlertHdr:'ঔষধ শেষ হয়ে আসছে', dailyUse:'প্রতিদিন', noDose:'দিন দেখতে দৈনিক ডোজ দিন',
+    calNoStock:'আগে স্টক যোগ করুন', calSoon:'ইতিমধ্যে কম: আগামীকাল সকাল ৯টায় রিমাইন্ডার', calSet:'রিমাইন্ডার ফাইল তৈরি', stockNote:'স্টক ডোজ ধরে হিসাব করা আনুমানিক। গরমিল হলে "স্টক ঠিক করুন" চাপুন।',
+    medNotes:'পরিশোধ',
     app:'iNEX', income:'আয়', expense:'খরচ', balance:'ব্যালেন্স', home:'হোম', reports:'রিপোর্ট', settings:'সেটিংস',
     day:'দৈনিক', month:'মাসিক', year:'বার্ষিক', custom:'কাস্টম', from:'শুরু', to:'শেষ', save:'সংরক্ষণ', delete:'মুছুন', cancel:'বাতিল',
     amount:'পরিমাণ', date:'তারিখ', category:'ক্যাটাগরি', account:'অ্যাকাউন্ট', note:'নোট', search:'নোট, ক্যাটাগরি বা পরিমাণ খুঁজুন',
@@ -346,8 +383,9 @@ function defaultCats() {
     .concat(i.map(c => ({id:c[0], name:c[1], bn:c[2], icon:c[3], color:c[4], type:'income'})));
 }
 function newProfileData() {
-  return { v2:true, accounts: [{id:'bank', name:'Bank', kind:'bank', open:0, limit:0}, {id:'cash', name:'Cash', kind:'cash', open:0, limit:0}, {id:'card', name:'Credit Card', kind:'card', open:0, limit:0}], categories: defaultCats(), tx: [] };
+  return { v2:true, accounts: [{id:'bank', name:'Bank', kind:'bank', open:0, limit:0}, {id:'cash', name:'Cash', kind:'cash', open:0, limit:0}, {id:'card', name:'Credit Card', kind:'card', open:0, limit:0}], categories: defaultCats(), tx: [], members: defaultMembers(), meds: [] };
 }
+function defaultMembers() { return [{id:'father', std:1, name:'Father'}, {id:'mother', std:1, name:'Mother'}]; }
 function fresh() {
   const pid = uid();
   return { v:1, profiles:[{id:pid, name:'Personal'}], cur:pid, data:{[pid]:newProfileData()}, settings:{theme:'auto', lang:'en', cur:'৳', firstUse:Date.now(), backupDays:7} };
@@ -367,6 +405,8 @@ function migrate(s) {
     const d = s.data[pid];
     d.accounts = d.accounts || [];
     d.tx = d.tx || [];
+    if (!d.members) d.members = defaultMembers();
+    if (!d.meds) d.meds = [];
     if (!d.v2) { // first time on the multi-account version: add the starter accounts, drop unused old extras
       STD.forEach(id => { if (!d.accounts.find(a => a.id === id)) d.accounts.push({id, name:STD_NAME[id], open:0}); });
       d.accounts = d.accounts.filter(a => STD.includes(a.id) || d.tx.some(x => x.acc === a.id || x.from === a.id || x.to === a.id));
@@ -647,7 +687,7 @@ function renderList() {
 function homeView() {
   const yr = U.mode === 'year';
   return `<div class="top"><h1 class="wm"><span class="wi">i</span><span class="wn">N</span><span class="we">EX</span></h1><button class="pill" data-act="profileMenu">${esc(profName())} ▾</button></div>
-  ${updateBanner()}${backupBanner()}<div id="accs"></div>
+  ${updateBanner()}${backupBanner()}${medBanner()}<div id="accs"></div>
   ${periodBar()}${U.mode === 'day' || yr ? '' : '<div id="sum"></div>'}
   ${yr ? '' : `<div class="srch">${U.searching ? `<input id="q" placeholder="${esc(t('search'))}" value="${esc(U.q)}">` : '<div style="flex:1"></div>'}<button class="ico" data-act="search">${U.searching ? '✕' : '🔍'}</button></div>`}
   <div id="list"></div>`;
@@ -760,12 +800,184 @@ function personSheet(key) {
     <div class="btns" style="margin:0 0 10px">${p.bal ? `<button class="primary" data-act="psettle" data-k="${esc(p.key)}">${p.bal > 0 ? t('receiveMoney') : t('payBack')}</button>` : ''}<button data-act="pnewloan" data-k="${esc(p.key)}">＋ ${t('addEntry')}</button></div>
     ${items.map(rowHtml).join('')}`);
 }
+
+/* ---------- medicine register ---------- */
+const M = {};
+const r1 = n => Math.round(n * 10) / 10;
+const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
+const dayDiff = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 864e5);
+const dailyOf = m => (+m.m || 0) + (+m.d || 0) + (+m.n || 0);
+const memName = id => { const m = (P().members || []).find(o => o.id === id); return !m ? '—' : (m.std && T.en[id] === m.name) ? t(id) : m.name; };
+const doseText = m => [m.m, m.d, m.n].map(v => r1(+v || 0)).join('-');
+// Estimated stock today: replay every purchase / manual count in date order, minus the daily dose for each day in between.
+function medInfo(m, today) {
+  today = today || ymd(new Date());
+  const daily = dailyOf(m), ev = [];
+  (m.adj || []).forEach(a => ev.push({date:a.date, set:true, qty:a.qty, ts:a.ts || 0}));
+  (m.buys || []).forEach(b => ev.push({date:b.date, set:false, qty:b.qty, ts:b.ts || 0}));
+  const list = ev.filter(e => e.date <= today).sort((a, b) => a.date.localeCompare(b.date) || a.ts - b.ts);
+  let cur = 0, last = null;
+  list.forEach(e => {
+    if (last !== null && daily > 0) cur = Math.max(0, cur - daily * Math.max(0, dayDiff(last, e.date)));
+    cur = e.set ? e.qty : cur + e.qty; last = e.date;
+  });
+  if (last !== null && daily > 0) cur = Math.max(0, cur - daily * Math.max(0, dayDiff(last, today)));
+  cur = r1(cur);
+  const days = daily > 0 ? Math.floor(cur / daily + 1e-9) : null;
+  const al = m.alert === undefined ? 2 : m.alert;
+  return {stock:cur, days, daily, has:list.length > 0, out:days === null ? null : addDays(today, days), alert:list.length > 0 && days !== null && days <= al};
+}
+const medAlerts = () => (P().meds || []).map(m => ({m, i:medInfo(m)})).filter(x => x.i.alert).sort((a, b) => a.i.days - b.i.days);
+const daysText = i => i.days === null ? '' : i.days <= 0 ? t('medOut') : i.days + ' ' + t(i.days === 1 ? 'dayLeft' : 'daysLeft');
+function medBanner() {
+  const a = medAlerts(); if (!a.length) return '';
+  return `<div class="medbn" data-act="tab" data-v="meds"><b>💊 ${t('medAlertHdr')}</b>${a.map(x => `<br>${esc(memName(x.m.member))} · ${esc(x.m.name)}: <b>${daysText(x.i)}</b>`).join('')}</div>`;
+}
+function medCosts(mon, mem) {
+  const byMed = {}, byMem = {}; let total = 0;
+  (P().meds || []).forEach(m => (m.buys || []).forEach(b => {
+    if (!b.price || b.date.slice(0, 7) !== mon) return;
+    if (mem !== 'all' && m.member !== mem) return;
+    byMed[m.id] = (byMed[m.id] || 0) + b.price; byMem[m.member] = (byMem[m.member] || 0) + b.price; total += b.price;
+  }));
+  return {total, byMed, byMem};
+}
+function medsView() {
+  const meds = P().meds || [], mems = P().members || [], f = U.mem && (U.mem === 'all' || mems.some(x => x.id === U.mem)) ? U.mem : 'all';
+  U.mem = f;
+  const mon = U.medMon || ymd(new Date()).slice(0, 7), c = medCosts(mon, f);
+  const list = meds.filter(m => f === 'all' || m.member === f).map(m => ({m, i:medInfo(m)}))
+    .sort((a, b) => (a.i.days === null || !a.i.has ? 9e9 : a.i.days) - (b.i.days === null || !b.i.has ? 9e9 : b.i.days));
+  const row = x => `<div class="row ${x.i.alert ? 'medal' : ''}" data-act="med" data-id="${x.m.id}"><div class="ic" style="background:#e5566d22">💊</div>
+    <div class="mid"><b>${esc(x.m.name)}</b><small>${esc(memName(x.m.member))} · ${doseText(x.m)}</small></div>
+    <div class="amt ${x.i.alert ? 'expense' : ''}">${x.i.has ? x.i.stock + ' ' + t('pcs') + (x.i.days === null ? '' : `<br><small>${daysText(x.i)}</small>`) : '—'}</div></div>`;
+  const monLabel = parseYmd(mon + '-01').toLocaleDateString(loc(), {month:'long', year:'numeric'});
+  const medRows = Object.entries(c.byMed).sort((a, b) => b[1] - a[1]).map(([id, v]) => { const m = meds.find(o => o.id === id); return `<div class="mrow"><span>${esc(m ? m.name : '—')}</span><b>${money(v)}</b></div>`; }).join('');
+  const memRows = f === 'all' && Object.keys(c.byMem).length > 1 ? Object.entries(c.byMem).sort((a, b) => b[1] - a[1]).map(([id, v]) => `<div class="mrow"><span>${esc(memName(id))}</span><b>${money(v)}</b></div>`).join('') : '';
+  return `<div class="top"><h1>${t('meds')}</h1><button class="pill" data-act="profileMenu">${esc(profName())} ▾</button></div>
+  <div class="mchips"><button class="mc ${f === 'all' ? 'on' : ''}" data-act="medf" data-v="all">${t('allMem')}</button>${mems.map(x => `<button class="mc ${f === x.id ? 'on' : ''}" data-act="medf" data-v="${x.id}">${esc(memName(x.id))}</button>`).join('')}<button class="mc" data-act="memsheet">👥 ${t('members')}</button></div>
+  <div class="btns" style="margin:0 0 12px"><button class="primary" data-act="medadd">＋ ${t('addMed')}</button></div>
+  ${list.map(row).join('')}${list.length ? '' : `<div class="empty">${t('noMed')}</div>`}
+  <div class="sec" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><button class="ico" data-act="medmon" data-v="-1">‹</button><h3 style="margin:0">${t('monthCost')} · ${esc(monLabel)}</h3><button class="ico" data-act="medmon" data-v="1">›</button></div>
+    <div class="mbig" style="text-align:center">${money(c.total)}</div>
+    ${medRows ? `<div class="hint" style="margin:6px 0 0">${t('byMed')}</div>${medRows}` : ''}${memRows ? `<div class="hint" style="margin:10px 0 0">${t('byMember')}</div>${memRows}` : ''}</div>
+  <p class="hint">${t('stockNote')}</p>`;
+}
+function medSheet(id) {
+  const m = (P().meds || []).find(o => o.id === id); if (!m) { closeSheet(); return; }
+  const i = medInfo(m), buys = (m.buys || []).slice().sort((a, b) => b.date.localeCompare(a.date) || (b.ts || 0) - (a.ts || 0));
+  sheet(`<h3 style="margin-bottom:2px">💊 ${esc(m.name)}</h3><p class="hint" style="margin:0">${esc(memName(m.member))} · ${t('morning')}-${t('noon')}-${t('night')}: <b>${doseText(m)}</b> · 🔔 ${t('alertShort')} ${m.alert === undefined ? 2 : m.alert} ${t('dd')}</p>
+    <div class="mbig ${i.alert ? 'expense' : ''}">${i.has ? i.stock + ' ' + t('pcs') : '—'}</div>
+    <p class="hint" style="margin:0">${i.days === null ? t('noDose') : i.has ? daysText(i) + ' · ' + t('lastsTill') + ' ' + esc(dateLabel(i.out)) : t('calNoStock')}</p>
+    <div class="mgrid"><button data-act="medbuy" data-id="${m.id}">🛒 ${t('buyMed')}</button><button data-act="medadj" data-id="${m.id}">🔢 ${t('adjStock')}</button>
+      <button data-act="medcal" data-id="${m.id}">📅 ${t('calRem')}</button><button data-act="mededit" data-id="${m.id}">✎ ${t('editMed')}</button></div>
+    <p class="hint" style="margin:0 0 8px">${t('calHint')}</p>
+    ${buys.length ? `<div class="hint" style="margin:10px 0 2px">${t('purchases')}</div>` : ''}
+    ${buys.map(b => `<div class="mrow"><span>${esc(dateLabel(b.date))}<br><small>${b.qty} ${t('pcs')}</small></span><span>${b.price ? money(b.price) : ''} <button class="ico" data-act="buydel" data-id="${m.id}" data-b="${b.id}" aria-label="${t('delete')}">✕</button></span></div>`).join('')}`);
+}
+function medForm(id) {
+  const m = id ? (P().meds || []).find(o => o.id === id) : null, mems = P().members || [];
+  M.id = id || null;
+  const dv = v => v === undefined ? '' : r1(+v || 0);
+  sheet(`<h3>${m ? t('editMed') : t('addMed')}</h3>
+  <label>${t('medName')}<input id="mf_name" value="${esc(m ? m.name : '')}"></label>
+  <label>${t('member')}<select id="mf_mem">${mems.map(x => `<option value="${x.id}" ${m && m.member === x.id ? 'selected' : ''}>${esc(memName(x.id))}</option>`).join('')}</select></label>
+  <label>${t('dosePerDay')}</label>
+  <div class="dose3"><label>${t('morning')}<input id="mf_m" inputmode="decimal" value="${m ? dv(m.m) : '1'}"></label><label>${t('noon')}<input id="mf_d" inputmode="decimal" value="${m ? dv(m.d) : '0'}"></label><label>${t('night')}<input id="mf_n" inputmode="decimal" value="${m ? dv(m.n) : '1'}"></label></div>
+  <label>${t('alertDays')}<input id="mf_al" inputmode="numeric" value="${m ? (m.alert === undefined ? 2 : m.alert) : 2}"></label>
+  ${m ? '' : `<label>${t('curStock')}<input id="mf_st" inputmode="decimal" placeholder="0"></label>`}
+  <div class="btns">${m ? `<button class="danger" data-act="meddel" data-id="${m.id}">${t('delete')}</button>` : ''}<button data-act="${m ? 'med' : 'closeSheet'}" data-id="${m ? m.id : ''}">${t('cancel')}</button><button class="primary" data-act="medsave">${t('save')}</button></div>`);
+}
+function medSave() {
+  const name = $('#mf_name').value.trim(); if (!name) { toast(t('needName')); return; }
+  const n = id => { const v = toNum($('#' + id).value); return isNaN(v) || v < 0 ? 0 : r1(v); };
+  const al = toNum($('#mf_al').value), alert = isNaN(al) || al < 0 ? 2 : Math.round(al);
+  const f = {name, member:$('#mf_mem').value, m:n('mf_m'), d:n('mf_d'), n:n('mf_n'), alert};
+  let m;
+  if (M.id) { m = P().meds.find(o => o.id === M.id); Object.assign(m, f); }
+  else {
+    m = {id:uid(), ...f, adj:[], buys:[]}; P().meds.push(m);
+    const st = $('#mf_st') ? toNum($('#mf_st').value) : NaN;
+    if (st >= 0) m.adj.push({id:uid(), date:ymd(new Date()), qty:r1(st), ts:Date.now()});
+  }
+  save(); medSheet(m.id); render(); toast(t('saved'));
+}
+function healthCat() {
+  const cs = P().categories;
+  let c = cs.find(k => k.id === 'health' && k.type === 'expense') || cs.find(k => k.type === 'expense' && /health|স্বাস্থ্য/i.test(k.name + (k.bn || '')));
+  if (!c) { c = {id:'health', name:'Health', bn:'স্বাস্থ্য', icon:'💊', color:'#e5566d', type:'expense'}; cs.push(c); }
+  return c.id;
+}
+function buyGrab() {
+  if (!$('#bf_qty')) return;
+  M.date = $('#bf_date').value || M.date; M.pate = $('#bf_pate').value; M.per = $('#bf_per').value; M.qty = $('#bf_qty').value; M.price = $('#bf_price').value;
+}
+function buySheet(id) {
+  const m = P().meds.find(o => o.id === id); if (!m) return;
+  if (M.buyFor !== id || !M.buyOpen) {
+    const ids = P().accounts.map(a => a.id);
+    Object.assign(M, {buyFor:id, buyOpen:true, date:ymd(new Date()), pate:'', per:String(m.per || 10), qty:'', price:'', acc:ids.includes(S.settings.lastAcc) ? S.settings.lastAcc : 'cash', pk:null});
+  }
+  const old = $('#sheet .panel'), keep = old ? old.scrollTop : 0;
+  const accs = P().accounts, cur = accs.find(a => a.id === M.acc), pk = M.pk || (cur && PAYK.includes(cur.kind) ? cur.kind : 'cash');
+  const kinds = PAYK.filter(k => accs.some(a => a.kind === k)), list = accs.filter(a => a.kind === pk);
+  sheet(`<h3>🛒 ${esc(m.name)}</h3><p class="hint" style="margin:0">${esc(memName(m.member))}</p>
+  <label>${t('date')}<input type="date" id="bf_date" value="${M.date}"></label>
+  <div class="pcalc"><label>${t('pate')}<input id="bf_pate" inputmode="decimal" value="${esc(M.pate)}"></label><label>${t('perPate')}<input id="bf_per" inputmode="decimal" value="${esc(M.per)}"></label></div>
+  <label>${t('totalPcs')}<input id="bf_qty" class="big" inputmode="decimal" value="${esc(M.qty)}"></label>
+  <label>${t('price')}<input id="bf_price" inputmode="decimal" value="${esc(M.price)}"></label>
+  <label>${t('paidVia')}</label>
+  <div class="chips">${kinds.map(k => `<button class="chip ${pk === k ? 'on' : ''}" data-act="mpk" data-v="${k}"><span class="ic" style="background:${KCOLOR[k]}22;color:${KCOLOR[k]}">${KICON[k]}</span><span>${t(k)}</span></button>`).join('')}</div>
+  ${pk === 'cash' && list.length < 2 ? '' : `<div class="chips three sub">${list.map(a => `<button class="chip ${M.acc === a.id ? 'on' : ''}" data-act="macc" data-id="${a.id}"><span>${a.kind === 'mfs' ? accIcon(a.id) + ' ' : ''}${esc(accName(a.id))}</span></button>`).join('')}</div>`}
+  <div class="btns"><button data-act="med" data-id="${m.id}">${t('cancel')}</button><button class="primary" data-act="buysave" data-id="${m.id}">${t('save')}</button></div>`);
+  const pn = $('#sheet .panel'); if (pn) pn.scrollTop = keep;
+}
+function buySave(id) {
+  buyGrab();
+  const m = P().meds.find(o => o.id === id); if (!m) return;
+  const qty = toNum(M.qty); if (!(qty > 0)) { toast(t('badQty')); return; }
+  const price = toNum(M.price), pr = price > 0 ? Math.round(price * 100) / 100 : 0;
+  const b = {id:uid(), date:M.date, qty:r1(qty), price:pr, ts:Date.now()};
+  if (pr > 0) {
+    const tx = {id:uid(), ts:Date.now(), type:'expense', amount:pr, date:M.date, cat:healthCat(), acc:M.acc, note:'💊 ' + m.name + ' · ' + memName(m.member) + ' · ' + b.qty + ' ' + t('pcs')};
+    P().tx.push(tx); b.txId = tx.id; S.settings.lastAcc = M.acc;
+  }
+  const per = toNum(M.per); if (per > 0) m.per = per;
+  m.buys.push(b); M.buyOpen = false;
+  save(); medSheet(id); render(); toast(t('saved'));
+}
+function adjSheet(id) {
+  const m = P().meds.find(o => o.id === id); if (!m) return; const i = medInfo(m);
+  sheet(`<h3>🔢 ${esc(m.name)}</h3><p class="hint" style="margin:0">${t('adjHint')}</p>
+  <label>${t('countedNow')}<input id="af_qty" class="big" inputmode="decimal" value="${i.has ? i.stock : ''}"></label>
+  <div class="btns"><button data-act="med" data-id="${m.id}">${t('cancel')}</button><button class="primary" data-act="adjsave" data-id="${m.id}">${t('save')}</button></div>`);
+  setTimeout(() => { const a = $('#af_qty'); if (a) { a.focus(); a.select(); } }, 60);
+}
+function memSheet() {
+  const mems = P().members || [];
+  sheet(`<h3>👥 ${t('members')}</h3>${mems.map(x => `<div class="mrow"><span>${esc(memName(x.id))}</span><button class="ico" data-act="memdel" data-id="${x.id}" aria-label="${t('delete')}">✕</button></div>`).join('')}
+  <label>${t('memberName')}<input id="mem_new"></label>
+  <div class="btns"><button data-act="closeSheet">${t('cancel')}</button><button class="primary" data-act="memadd">${t('addMember')}</button></div>`);
+}
+const icsEsc = x => String(x).replace(/[\;,]/g, '\\$&').replace(/\n/g, '\\n');
+function medIcs(m) {
+  const i = medInfo(m); if (!i.has || i.days === null) return null;
+  const tomorrow = addDays(ymd(new Date()), 1), al = m.alert === undefined ? 2 : m.alert;
+  let day = addDays(i.out, -al), soon = false; if (day < tomorrow) { day = tomorrow; soon = true; }
+  const dt = day.replace(/-/g, ''), title = '💊 ' + m.name + ' (' + memName(m.member) + ')';
+  const desc = m.name + ' · ' + memName(m.member) + ' · ' + doseText(m) + ' · ' + i.stock + ' ' + t('pcs');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//iNEX//Medicine//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'UID:med-' + m.id + '-' + dt + '@inex', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''),
+    'DTSTART:' + dt + 'T090000', 'DTEND:' + dt + 'T093000', 'SUMMARY:' + icsEsc(title), 'DESCRIPTION:' + icsEsc(desc),
+    'BEGIN:VALARM', 'TRIGGER:PT0S', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+  return {text:lines.join('\r\n') + '\r\n', soon, day};
+}
 function render() {
   applyTheme();
-  const v = U.tab === 'home' ? homeView() : U.tab === 'reports' ? reportsView() : U.tab === 'loans' ? loansView() : settingsView();
+  const v = U.tab === 'home' ? homeView() : U.tab === 'reports' ? reportsView() : U.tab === 'loans' ? loansView() : U.tab === 'meds' ? medsView() : settingsView();
   $('#app').innerHTML = v;
-  $('#fab').style.display = U.tab === 'settings' ? 'none' : '';
-  $('#tabs').innerHTML = [['home','🏠'],['reports','📊'],['loans','🤝'],['settings','⚙️']].map(([k, e]) => `<button class="${U.tab === k ? 'on' : ''}" data-act="tab" data-v="${k}"><span>${e}</span>${t(k)}</button>`).join('');
+  $('#fab').style.display = (U.tab === 'settings' || U.tab === 'meds') ? 'none' : '';
+  $('#tabs').innerHTML = [['home','🏠'],['reports','📊'],['loans','🤝'],['meds','💊'],['settings','⚙️']].map(([k, e]) => `<button class="${U.tab === k ? 'on' : ''}" data-act="tab" data-v="${k}"><span>${e}</span>${t(k)}${k === 'meds' && medAlerts().length ? '<i class="tdot"></i>' : ''}</button>`).join('');
   if (U.tab === 'home') renderList();
 }
 
@@ -973,6 +1185,24 @@ function commitImport(list) {
 
 /* ---------- actions ---------- */
 const A = {
+  medf: el => { U.mem = el.dataset.v; render(); },
+  medmon: el => { const mon = U.medMon || ymd(new Date()).slice(0, 7); const [y, mo] = mon.split('-').map(Number); const d = new Date(y, mo - 1 + (+el.dataset.v), 1); U.medMon = d.getFullYear() + '-' + pad(d.getMonth() + 1); render(); },
+  med: el => medSheet(el.dataset.id), medadd: () => medForm(), mededit: el => medForm(el.dataset.id), medsave: medSave,
+  meddel: el => { if (confirm(t('delMed'))) { P().meds = P().meds.filter(o => o.id !== el.dataset.id); save(); closeSheet(); render(); } },
+  medbuy: el => { M.buyOpen = false; buySheet(el.dataset.id); },
+  mpk: el => { buyGrab(); M.pk = el.dataset.v; const a = P().accounts.find(k => k.kind === M.pk); if (a && !P().accounts.some(k => k.id === M.acc && k.kind === M.pk)) M.acc = a.id; buySheet(M.buyFor); },
+  macc: el => { buyGrab(); M.acc = el.dataset.id; buySheet(M.buyFor); },
+  buysave: el => buySave(el.dataset.id),
+  buydel: el => { if (!confirm(t('delBuy'))) return; const m = P().meds.find(o => o.id === el.dataset.id); const b = m.buys.find(o => o.id === el.dataset.b);
+    if (b && b.txId) P().tx = P().tx.filter(x => x.id !== b.txId); m.buys = m.buys.filter(o => o.id !== el.dataset.b); save(); medSheet(m.id); render(); },
+  medadj: el => adjSheet(el.dataset.id),
+  adjsave: el => { const m = P().meds.find(o => o.id === el.dataset.id), v = toNum($('#af_qty').value); if (!m || !(v >= 0)) { toast(t('badQty')); return; }
+    m.adj.push({id:uid(), date:ymd(new Date()), qty:r1(v), ts:Date.now()}); save(); medSheet(m.id); render(); toast(t('saved')); },
+  medcal: el => { const m = P().meds.find(o => o.id === el.dataset.id); const r = m && medIcs(m); if (!r) { toast(t('calNoStock')); return; }
+    shareFile('inex-' + (m.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'medicine') + '.ics', 'text/calendar', r.text).then(ok => { if (ok) toast(r.soon ? t('calSoon') : t('calSet')); }); },
+  memsheet: () => memSheet(),
+  memadd: () => { const n = $('#mem_new').value.trim(); if (!n) return; P().members.push({id:uid(), name:n}); save(); memSheet(); render(); },
+  memdel: el => { if (P().meds.some(m => m.member === el.dataset.id)) { toast(t('memInUse')); return; } P().members = P().members.filter(x => x.id !== el.dataset.id); save(); memSheet(); render(); },
   mode: el => { U.mode = el.dataset.v; render(); },
   prev: () => shift(-1), next: () => shift(1),
   tab: el => { U.tab = el.dataset.v; closeSheet(); render(); window.scrollTo(0, 0); },
@@ -1112,6 +1342,7 @@ const A = {
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && A[el.dataset.act]) A[el.dataset.act](el); });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') { U.q = e.target.value; renderList(); }
+  if (e.target.id === 'bf_pate' || e.target.id === 'bf_per') { const a = toNum($('#bf_pate').value), b = toNum($('#bf_per').value); if (a > 0 && b > 0) $('#bf_qty').value = String(Math.round(a * b * 10) / 10); }
 });
 document.addEventListener('change', e => {
   const id = e.target.id;
