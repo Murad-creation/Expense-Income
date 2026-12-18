@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,7 +15,8 @@
 :root{--bg:#f4f6f5;--card:#fff;--fg:#17211d;--mut:#6b7872;--line:#e3e8e5;--pri:#1f7a5c;--priT:#fff;--inc:#1f9d6b;--exp:#d6453d;--shadow:0 2px 10px rgba(0,0,0,.06)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1512;--card:#18211d;--fg:#e8efec;--mut:#8fa098;--line:#26322d;--pri:#35b58a;--priT:#06150f;--inc:#3ccb92;--exp:#ff6b60;--shadow:none}}
 :root[data-theme=dark]{--bg:#0f1512;--card:#18211d;--fg:#e8efec;--mut:#8fa098;--line:#26322d;--pri:#35b58a;--priT:#06150f;--inc:#3ccb92;--exp:#ff6b60;--shadow:none}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sttab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.sttab th{color:var(--mut);font-weight:600;text-align:right;padding:6px 3px}.sttab td{padding:7px 3px;border-top:1px solid var(--line);text-align:right;vertical-align:top}.sttab th:first-child,.sttab td:first-child,.sttab th:nth-child(2),.sttab td:nth-child(2){text-align:left}.sttab small{display:block;color:var(--mut)}.stdet{word-break:break-word}
 html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;padding-top:env(safe-area-inset-top);-webkit-text-size-adjust:100%}
 #app{max-width:640px;margin:0 auto;padding:12px 16px 150px}
@@ -231,7 +232,7 @@ const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new D
 const toLatin = s => String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 const toNum = v => parseFloat(toLatin(v).replace(/,/g, '').replace(/[^0-9.\-]/g, ''));
 
-const VERSION = '3.1';
+const VERSION = '3.2';
 
 // icon pack for categories
 const ICONS = ['🍽️','🍔','🍕','🍜','🍚','🍗','🥗','🍎','🥦','🥛','☕','🍰','🥤','🍦','🍫','🍬',
@@ -268,6 +269,8 @@ const calcShow = s => String(s).replace(/\*/g, '×').replace(/\//g, '÷').replac
 const T = {
   en: {
     dayLeft:'day left', alertShort:'Alert', dd:'d',
+    statement:'Statement', stThis:'This month', stLast:'Last month', stYear:'This year', stAll:'All time', openingBal:'Opening balance', closingBal:'Closing balance',
+    totalIn:'Total in', totalOut:'Total out', outL:'Out', inL:'In', detailsL:'Details', stFor:'Account statement',
     meds:'Medicine', addMed:'Add medicine', medName:'Medicine name', member:'For', members:'Members', morning:'Morning', noon:'Noon', night:'Night',
     dosePerDay:'Daily dose (pieces, 0.5 allowed)', alertDays:'Alert before it runs out (days)', curStock:'Current stock (pieces)', pcs:'pcs', daysLeft:'days left', medOut:'Out of stock',
     lastsTill:'Runs out on', buyMed:'Buy', adjStock:'Adjust stock', calRem:'Add to Calendar', editMed:'Edit', pate:'Strips / packs', perPate:'Pieces in each', totalPcs:'Total pieces',
@@ -301,7 +304,7 @@ const T = {
     accUsed:'This account has entries, so it cannot be deleted',
     newCategory:'New category', close:'Close', backupNow:'Back up now', backupRemind:'Backup reminder', remOff:'Off', remDay:'Every day', remWeek:'Every 7 days', remMonth:'Every 30 days',
     lastBackup:'Last backup', never:'Never', backupDue:'Time to back up your data to iCloud Drive',
-    icloudHint:'iPhone web apps cannot save to iCloud silently. Tap Back up, then Save to Files and choose iCloud Drive. The app reminds you on your schedule.',
+    icloudHint:'iPhone web apps cannot save to iCloud silently. Tap Back up, then Save to Files and choose iCloud Drive. The backup is always named iNEX-backup.json: when Files asks, tap Replace so the old backup is overwritten. The app reminds you on your schedule.',
     version:'Version', incomeDetails:'Income details', expenseDetails:'Expense details', otherDetails:'Transfers & loans',
     loans:'Loans', loanTab:'Personal loan', toReceive:'To receive', toPay:'To pay', person:'Person', loanWhat:'What happened', loanShort:'Loan',
     lt_lend:'I lent', lt_borrow:'I borrowed', lt_receive:'Got paid back', lt_repay:'I paid back',
@@ -319,6 +322,8 @@ const T = {
   },
   bn: {
     dayLeft:'দিন চলবে', alertShort:'সতর্কতা', dd:'দিন',
+    statement:'স্টেটমেন্ট', stThis:'এই মাস', stLast:'গত মাস', stYear:'এই বছর', stAll:'সব সময়', openingBal:'শুরুর ব্যালেন্স', closingBal:'শেষ ব্যালেন্স',
+    totalIn:'মোট জমা', totalOut:'মোট খরচ/বের', outL:'বের', inL:'জমা', detailsL:'বিবরণ', stFor:'অ্যাকাউন্ট স্টেটমেন্ট',
     meds:'ঔষধ', addMed:'ঔষধ যোগ করুন', medName:'ঔষধের নাম', member:'কার জন্য', members:'সদস্য', morning:'সকাল', noon:'দুপুর', night:'রাত',
     dosePerDay:'দৈনিক ডোজ (পিস, ০.৫ চলবে)', alertDays:'শেষ হওয়ার কত দিন আগে সতর্কতা', curStock:'বর্তমান স্টক (পিস)', pcs:'পিস', daysLeft:'দিন চলবে', medOut:'স্টক শেষ',
     lastsTill:'শেষ হবে', buyMed:'কিনুন', adjStock:'স্টক ঠিক করুন', calRem:'ক্যালেন্ডারে যোগ', editMed:'এডিট', pate:'পাতা / প্যাক', perPate:'প্রতিটিতে পিস', totalPcs:'মোট পিস',
@@ -352,7 +357,7 @@ const T = {
     accUsed:'এই অ্যাকাউন্টে এন্ট্রি আছে, তাই মোছা যাবে না',
     newCategory:'নতুন ক্যাটাগরি', close:'বন্ধ', backupNow:'এখন ব্যাকআপ নিন', backupRemind:'ব্যাকআপ রিমাইন্ডার', remOff:'বন্ধ', remDay:'প্রতিদিন', remWeek:'প্রতি ৭ দিনে', remMonth:'প্রতি ৩০ দিনে',
     lastBackup:'শেষ ব্যাকআপ', never:'কখনো না', backupDue:'iCloud Drive-এ ডেটার ব্যাকআপ নেওয়ার সময় হয়েছে',
-    icloudHint:'আইফোনের ওয়েব অ্যাপ নিজে থেকে চুপচাপ iCloud-এ সেভ করতে পারে না। "ব্যাকআপ" চেপে "Save to Files" দিন, তারপর iCloud Drive বেছে নিন। অ্যাপ আপনার ঠিক করা সময় অনুযায়ী মনে করিয়ে দেবে।',
+    icloudHint:'আইফোনের ওয়েব অ্যাপ নিজে থেকে চুপচাপ iCloud-এ সেভ করতে পারে না। "ব্যাকআপ" চেপে "Save to Files" দিন, তারপর iCloud Drive বেছে নিন। ব্যাকআপের নাম সবসময় iNEX-backup.json থাকে: Files জিজ্ঞেস করলে "Replace" চাপুন, তাহলে আগের ব্যাকআপ মুছে নতুনটা বসবে। অ্যাপ আপনার ঠিক করা সময় অনুযায়ী মনে করিয়ে দেবে।',
     version:'ভার্সন', incomeDetails:'আয়ের বিবরণ', expenseDetails:'খরচের বিবরণ', otherDetails:'ট্রান্সফার ও লোন',
     loans:'লোন', loanTab:'পার্সোনাল লোন', toReceive:'পাব', toPay:'দেব', person:'ব্যক্তির নাম', loanWhat:'কী হয়েছে', loanShort:'লোন',
     lt_lend:'ধার দিলাম', lt_borrow:'ধার নিলাম', lt_receive:'ফেরত পেলাম', lt_repay:'ফেরত দিলাম',
@@ -627,7 +632,7 @@ function cardsSheet() {
     return `<div class="cardrow"><div class="kv"><b>💳 ${esc(accName(a.id))}</b><b style="color:${v < 0 ? 'var(--exp)' : 'inherit'}">${money(v)}</b></div>
       ${lim > 0 ? `<div class="bar ${pct >= 80 ? 'hi' : ''}"><i style="width:${pct.toFixed(1)}%"></i></div><div class="kv"><span>${t('limitLbl')}</span><span>${money(lim)}</span></div><div class="kv"><span>${t('available')}</span><span>${money(lim + v)}</span></div>` : ''}
       <div class="kv"><span>${t('usedLbl')}</span><span>${money(used)}</span></div>
-      <button class="lnk" data-act="paybill" data-id="${a.id}">💸 ${t('payBill')}</button></div>`;
+      <button class="lnk" data-act="paybill" data-id="${a.id}">💸 ${t('payBill')}</button><button class="lnk" data-act="st" data-id="${a.id}">📄 ${t('statement')}</button></div>`;
   };
   sheet(`<h3>${t('creditCards')}</h3>
     ${c.cards.length ? `<div class="sec" style="margin-top:6px"><h3>${t('cardsTotal')}</h3><div class="kv" style="display:flex;justify-content:space-between"><span>${t('usedLbl')}</span><b style="color:var(--exp)">${money(Math.max(0, -c.bal))}</b></div>${c.limit > 0 ? `<div class="kv" style="display:flex;justify-content:space-between"><span>${t('limitLbl')}</span><b>${money(c.limit)}</b></div><div class="kv" style="display:flex;justify-content:space-between"><span>${t('available')}</span><b>${money(c.avail)}</b></div>` : ''}</div>` : ''}
@@ -642,7 +647,7 @@ function grpBox(kind) {
   const g = grpTotals(kind), lbl = {bank:t('banksLbl'), mfs:t('mfsLbl'), savings:t('savings')}[kind];
   if (kind !== 'savings') {
     if (!g.list.length) return '';
-    if (g.list.length === 1) { const a = g.list[0]; return `<div class="acc"><small>${accIcon(a.id)} ${esc(accName(a.id))}</small><b>${money(g.b[a.id] || 0)}</b></div>`; }
+    if (g.list.length === 1) { const a = g.list[0]; return `<div class="acc" data-act="st" data-id="${a.id}" style="cursor:pointer"><small>${accIcon(a.id)} ${esc(accName(a.id))}</small><b>${money(g.b[a.id] || 0)}</b></div>`; }
   }
   return `<div class="acc" data-act="grp" data-k="${kind}" style="cursor:pointer"><small>${KICON[kind]} ${lbl}${g.list.length > 1 ? ' (' + g.list.length + ')' : ''} ›</small><b>${money(g.tot)}</b></div>`;
 }
@@ -650,16 +655,71 @@ function grpSheet(kind) {
   const g = grpTotals(kind), isS = kind === 'savings';
   const defPay = () => { const a = P().accounts; return (a.find(x => x.kind === 'bank') || a.find(x => x.kind === 'mfs') || a.find(x => x.kind === 'cash') || a[0]).id; };
   const row = a => `<div class="cardrow"><div class="kv"><b>${accIcon(a.id)} ${esc(accName(a.id))}${isS ? ' · ' + t(a.stype || 'dps') : ''}</b><b>${money(g.b[a.id] || 0)}</b></div>
-    ${isS ? `<button class="lnk" data-act="sv" data-id="${a.id}" data-v="in">➕ ${t('instalment')}</button><button class="lnk" data-act="sv" data-id="${a.id}" data-v="out">📤 ${t('encash')}</button>` : ''}</div>`;
+    ${isS ? `<button class="lnk" data-act="sv" data-id="${a.id}" data-v="in">➕ ${t('instalment')}</button><button class="lnk" data-act="sv" data-id="${a.id}" data-v="out">📤 ${t('encash')}</button>` : ''}<button class="lnk" data-act="st" data-id="${a.id}">📄 ${t('statement')}</button></div>`;
   sheet(`<h3>${isS ? t('savings') : kind === 'mfs' ? t('mfsLbl') : t('banksLbl')}</h3>
     <div class="sec" style="margin-top:6px"><div class="kv" style="display:flex;justify-content:space-between"><span>${isS ? t('totalSavings') : t('totalLbl')}</span><b>${money(g.tot)}</b></div></div>
     ${g.list.map(row).join('') || `<p class="hint">${isS ? t('noSavings') : t('noneYet')}</p>`}`);
+}
+
+/* ---------- account statement ---------- */
+const accEffect = (x, id) => x.type === 'income' ? (x.acc === id ? x.amount : 0) : x.type === 'expense' ? (x.acc === id ? -x.amount : 0)
+  : x.type === 'transfer' ? (x.from === id ? -x.amount : 0) + (x.to === id ? x.amount : 0) : x.type === 'loan' ? (x.acc === id ? LOAN_ACC[x.ltype] * x.amount : 0) : 0;
+const r2n = n => Math.round(n * 100) / 100;
+function stRange() {
+  const st = U.st, n = new Date();
+  if (st.mode === 'this') return [ymd(new Date(n.getFullYear(), n.getMonth(), 1)), ymd(new Date(n.getFullYear(), n.getMonth() + 1, 0))];
+  if (st.mode === 'last') return [ymd(new Date(n.getFullYear(), n.getMonth() - 1, 1)), ymd(new Date(n.getFullYear(), n.getMonth(), 0))];
+  if (st.mode === 'year') return [n.getFullYear() + '-01-01', n.getFullYear() + '-12-31'];
+  if (st.mode === 'all') return ['0000-01-01', '9999-12-31'];
+  return st.from <= st.to ? [st.from, st.to] : [st.to, st.from];
+}
+function stData(id, from, to) {
+  const a = accOf(id); let open = a ? (a.open || 0) : 0;
+  const all = P().tx.filter(x => accEffect(x, id) !== 0).sort((m, n) => m.date.localeCompare(n.date) || (m.ts || 0) - (n.ts || 0));
+  all.filter(x => x.date < from).forEach(x => open += accEffect(x, id));
+  let bal = open, tin = 0, tout = 0;
+  const rows = all.filter(x => x.date >= from && x.date <= to).map(x => {
+    const e = accEffect(x, id); bal += e; if (e > 0) tin += e; else tout -= e;
+    const det = x.type === 'transfer' ? (x.from === id ? '→ ' + accName(x.to) : '← ' + accName(x.from)) : x.type === 'loan' ? loanLabel(x) : catName(cat(x.cat));
+    return {date:x.date, det, note:x.note || '', e:r2n(e), bal:r2n(bal)};
+  });
+  return {open:r2n(open), close:r2n(bal), tin:r2n(tin), tout:r2n(tout), rows};
+}
+function stSheet(id, keepTop) {
+  const a = accOf(id); if (!a) return;
+  if (!U.st || U.st.id !== id) { const n = ymd(new Date()); U.st = {id, mode:'this', from:n.slice(0, 8) + '01', to:n}; }
+  const [f, tt] = stRange(), d = stData(id, f, tt), col = v => v < 0 ? 'var(--exp)' : 'inherit';
+  const old = $('#sheet .panel'), top = keepTop && old ? old.scrollTop : 0;
+  sheet(`<h3>📄 ${t('stFor')}</h3><p class="hint" style="margin:0 0 6px">${accIcon(id)} <b>${esc(accName(id))}</b></p>
+    <div class="seg" style="flex-wrap:wrap">${[['this','stThis'],['last','stLast'],['year','stYear'],['all','stAll'],['custom','custom']].map(([m, k]) => `<button class="${U.st.mode === m ? 'on' : ''}" data-act="stmode" data-v="${m}">${t(k)}</button>`).join('')}</div>
+    ${U.st.mode === 'custom' ? `<div class="custom"><label>${t('from')}<input type="date" id="st_from" value="${U.st.from}"></label><label>${t('to')}<input type="date" id="st_to" value="${U.st.to}"></label></div>` : ''}
+    <div class="sec" style="margin:8px 0"><div class="mrow"><span>${t('openingBal')}</span><b>${money(d.open)}</b></div><div class="mrow"><span>${t('totalIn')}</span><b style="color:var(--inc)">${money(d.tin)}</b></div><div class="mrow"><span>${t('totalOut')}</span><b style="color:var(--exp)">${money(d.tout)}</b></div><div class="mrow" style="border:0"><span>${t('closingBal')}</span><b style="color:${col(d.close)}">${money(d.close)}</b></div></div>
+    ${d.rows.length ? `<table class="sttab"><tr><th>${t('date')}</th><th>${t('detailsL')}</th><th>${t('amount')}</th><th>${t('balance')}</th></tr>
+      ${d.rows.map(r => `<tr><td>${esc(r.date.slice(2))}</td><td class="stdet">${esc(r.det)}${r.note ? `<small>${esc(r.note)}</small>` : ''}</td><td style="color:${r.e < 0 ? 'var(--exp)' : 'var(--inc)'}">${r.e < 0 ? '−' : '+'}${fmt2(Math.abs(r.e))}</td><td style="color:${col(r.bal)}">${fmt2(r.bal)}</td></tr>`).join('')}</table>` : `<div class="empty">${t('noTx')}</div>`}
+    <div class="btns"><button data-act="stcsv">📊 CSV</button><button class="primary" data-act="stpdf">📄 PDF</button></div>`);
+  const pn = $('#sheet .panel'); if (pn) pn.scrollTop = top;
+}
+function stCsv(id) {
+  const [f, tt] = stRange(), d = stData(id, f, tt);
+  const rows = [['Account', accName(id)], ['From', U.st.mode === 'all' ? '' : f], ['To', U.st.mode === 'all' ? '' : tt], ['Opening balance', d.open], [], ['Date', 'Details', 'Note', 'Out', 'In', 'Balance']];
+  d.rows.forEach(r => rows.push([r.date, r.det, r.note, r.e < 0 ? -r.e : '', r.e > 0 ? r.e : '', r.bal]));
+  rows.push([], ['Total in', d.tin], ['Total out', d.tout], ['Closing balance', d.close]);
+  const nm = accName(id).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'account';
+  return shareFile('statement-' + nm + '-' + ymd(new Date()) + '.csv', 'text/csv', '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'));
+}
+function stPrint(id) {
+  const [f, tt] = stRange(), d = stData(id, f, tt), pr = U.st.mode === 'all' ? t('stAll') : f + '  →  ' + tt;
+  $('#print').innerHTML = `<h2>${t('stFor')}</h2><div><b>${esc(accName(id))}</b> · ${esc(profName())} · ${esc(pr)}</div>
+  <table><tr><th>${t('openingBal')}</th><th>${t('totalIn')}</th><th>${t('totalOut')}</th><th>${t('closingBal')}</th></tr><tr><td>${money(d.open)}</td><td>${money(d.tin)}</td><td>${money(d.tout)}</td><td>${money(d.close)}</td></tr></table>
+  <table><tr><th>${t('date')}</th><th>${t('detailsL')}</th><th class="r">${t('outL')}</th><th class="r">${t('inL')}</th><th class="r">${t('balance')}</th></tr>
+  ${d.rows.map(r => `<tr><td>${r.date}</td><td>${esc(r.det)}${r.note ? ' · ' + esc(r.note) : ''}</td><td class="r">${r.e < 0 ? fmt2(-r.e) : ''}</td><td class="r">${r.e > 0 ? fmt2(r.e) : ''}</td><td class="r">${fmt2(r.bal)}</td></tr>`).join('')}</table>`;
+  window.print();
 }
 function accountsHtml() {
   const b = balances(), accs = P().accounts;
   // cash in hand = cash + banks + MFS; credit cards are loans and savings are set aside, so neither is counted
   const total = accs.filter(a => a.kind === 'bank' || a.kind === 'cash' || a.kind === 'mfs').reduce((s, a) => s + (b[a.id] || 0), 0);
-  const cash = accs.filter(a => a.kind === 'cash').map(a => `<div class="acc"><small>${accIcon(a.id)} ${esc(accName(a.id))}</small><b>${money(b[a.id] || 0)}</b></div>`).join('');
+  const cash = accs.filter(a => a.kind === 'cash').map(a => `<div class="acc" data-act="st" data-id="${a.id}" style="cursor:pointer"><small>${accIcon(a.id)} ${esc(accName(a.id))}</small><b>${money(b[a.id] || 0)}</b></div>`).join('');
   return `<div class="cih"><small>${t('cashInHand')}</small><b>${money(total)}</b></div>
   <div class="accs">${cash}${grpBox('bank')}${grpBox('mfs')}${cardsBox()}${grpBox('savings')}${loanBox()}</div>`;
 }
@@ -720,7 +780,7 @@ function reportsView() {
 function accBody(k) {
   const p = P(), list = p.accounts.filter(a => a.kind === k);
   const sel = list.find(a => a.id === U.sel[k]) || list[0];
-  if (k === 'cash') return sel ? `<label>${t('openBal')}<input inputmode="decimal" data-open="${sel.id}" value="${sel.open || 0}"></label>` : '';
+  if (k === 'cash') return sel ? `<label>${t('openBal')}<input inputmode="decimal" data-open="${sel.id}" value="${sel.open || 0}"></label><button class="lnk" data-act="st" data-id="${sel.id}">📄 ${t('statement')}</button>` : '';
   let body = '';
   if (sel) {
     const nm = `<label>${t('name')}<input data-aname="${sel.id}" value="${esc(accName(sel.id))}"></label>`;
@@ -729,7 +789,7 @@ function accBody(k) {
       ? `<label>${t('creditLimit')}<input inputmode="decimal" data-limit="${sel.id}" value="${sel.limit || 0}"></label><label>${t('owedNow')}<input inputmode="decimal" data-owed="${sel.id}" value="${(-sel.open) || 0}"></label>`
       : `<label>${t('openBal')}<input inputmode="decimal" data-open="${sel.id}" value="${sel.open || 0}"></label>`;
     const pick = `<select data-asel="${k}">${list.map(a => `<option value="${a.id}" ${a.id === sel.id ? 'selected' : ''}>${esc(accName(a.id))}${k === 'savings' ? ' · ' + t(a.stype || 'dps') : ''}</option>`).join('')}</select>`;
-    body = `${pick}<div class="subacc">${nm}${ty}${mny}<button class="lnk" style="color:var(--exp)" data-act="accdel" data-id="${sel.id}">🗑 ${t('delete')}</button></div>`;
+    body = `${pick}<div class="subacc">${nm}${ty}${mny}<button class="lnk" data-act="st" data-id="${sel.id}">📄 ${t('statement')}</button><button class="lnk" style="color:var(--exp)" data-act="accdel" data-id="${sel.id}">🗑 ${t('delete')}</button></div>`;
   } else body = `<p class="hint">${t('noneYet')}</p>`;
   return body + `<button class="lnk" data-act="accnew" data-v="${k}">＋ ${t('add_' + k)}</button>`;
 }
@@ -1185,6 +1245,9 @@ function commitImport(list) {
 
 /* ---------- actions ---------- */
 const A = {
+  st: el => { U.st = null; stSheet(el.dataset.id); },
+  stmode: el => { U.st.mode = el.dataset.v; stSheet(U.st.id, true); },
+  stcsv: () => stCsv(U.st.id), stpdf: () => stPrint(U.st.id),
   medf: el => { U.mem = el.dataset.v; render(); },
   medmon: el => { const mon = U.medMon || ymd(new Date()).slice(0, 7); const [y, mo] = mon.split('-').map(Number); const d = new Date(y, mo - 1 + (+el.dataset.v), 1); U.medMon = d.getFullYear() + '-' + pad(d.getMonth() + 1); render(); },
   med: el => medSheet(el.dataset.id), medadd: () => medForm(), mededit: el => medForm(el.dataset.id), medsave: medSave,
@@ -1330,7 +1393,7 @@ const A = {
         navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister())))]).then(done, done);
     } catch (e) { done(); }
   },
-  backup: () => shareFile('expenses-backup-' + ymd(new Date()) + '.json', 'application/json', JSON.stringify(S)).then(ok => {
+  backup: () => shareFile('iNEX-backup.json', 'application/json', JSON.stringify(S)).then(ok => {
     if (ok) { S.settings.lastBackup = Date.now(); save(); render(); toast(t('saved')); }
   }),
   restore: () => $('#fRestore').click(),
@@ -1339,6 +1402,7 @@ const A = {
   exportpdf: printReport,
   clearall: () => { if (confirm(t('clearConfirm'))) { const lang = S.settings.lang; S = fresh(); S.settings.lang = lang; save(); render(); } }
 };
+['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));   // no pinch / double-tap zoom
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && A[el.dataset.act]) A[el.dataset.act](el); });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') { U.q = e.target.value; renderList(); }
@@ -1364,6 +1428,7 @@ document.addEventListener('change', e => {
       save(); toast(t('saved'));
     }
   }
+  else if (id === 'st_from' || id === 'st_to') { if (e.target.value && U.st) { U.st[id === 'st_from' ? 'from' : 'to'] = e.target.value; stSheet(U.st.id, true); } }
   else if (id === 'cf') { U.from = e.target.value || U.from; render(); }
   else if (id === 'ct') { U.to = e.target.value || U.to; render(); }
   else if (id === 'cur') { S.settings.cur = e.target.value || '৳'; save(); toast(t('saved')); }
